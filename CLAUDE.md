@@ -27,9 +27,13 @@ practice set and benchmark.
 ## Structure
 
 ```
-notebooks/          exploration and experiments
-src/intent_router/   reusable code: data loading, models, the eval harness
-README.md           project front page, including the results table
+.github/
+├── workflows/ci.yml    CI: ruff and pytest on every PR
+└── ISSUE_TEMPLATE/     issue templates
+notebooks/              exploration and experiments
+src/intent_router/      reusable code: data loading, models, the eval harness
+tests/                  pytest tests, one test_<module>.py per module in src/
+README.md               project front page, including the results table
 ```
 
 Try things in a notebook; move code into `src/` once it works and will be reused.
@@ -59,6 +63,8 @@ Readable over clever. The code should be easy to follow for someone still learni
 - Record each model's results in the README results table. Never invent or estimate a number.
 - The persona is an original character. No film scripts or other copyrighted dialogue as training data, and no franchise names in the repo.
 - Commits are signed.
+- Every function in `src/` that computes a result (metrics, splits, predictions) gets a test with a small, known input.
+- CI must pass before merging.
 
 ## Source control
 
@@ -75,3 +81,4 @@ When work is ready, suggest the branch name, commit message, and PR text, then s
 - Issues: every branch ties to one issue; the owner creates issues and milestones.
   When planning, suggest issues with a title (commit style), a 1–2 sentence goal,
   2–5 "Done when" checkboxes, and optional notes. PR descriptions end with `Closes #N`.
+- No issue numbers in commit messages. PRs link issues with `Closes #N` and are squash-merged.
