@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Personal and local files
+CLAUDE.local.md
+.claude/settings.local.json
+*:Zone.Identifier
+
+# Data and trained models
+data/
+models/
+*.pkl
+*.pt
