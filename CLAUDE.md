@@ -72,13 +72,26 @@ The owner runs every Git and GitHub command that changes history (commit, push, 
 rebase, reset, creating or merging PRs). Never run them; read-only commands are fine.
 When work is ready, suggest the branch name, commit message, and PR text, then stop.
 
+Anything Claude writes or suggests for source control (commit messages, PR titles and
+descriptions, issues, branch names) carries no trace of Claude: no co-author line, no
+"Generated with" footer, and no mention of Claude or AI.
+
+The one GitHub write Claude may do is create issues (`gh issue create`), and only:
+
+- after the owner approves that exact issue (title and body) in the conversation, every time;
+- using the format of `.github/ISSUE_TEMPLATE/task.md`.
+
+Nothing else: no editing, commenting on, closing, or labeling issues, and no milestones.
+
 - Branches: `feat/...` or `fix/...`, short and lowercase.
 - Commit messages: imperative present tense, first word capitalized, the rest lowercase
   except proper names (TF-IDF, CLINC150), no ending period, about 50 characters max.
-  Example: `Add TF-IDF baseline router`. Add a short body only when the why isn't obvious.
+  Example: `Add TF-IDF baseline router`. Title only, no body: the linked issue
+  records what changed and why.
 - PRs: title in the same style. Description is 2–4 bullets covering what changed, why,
   and how it was checked. No filler, no restating the diff.
-- Issues: every branch ties to one issue; the owner creates issues and milestones.
+- Issues: every branch ties to one issue; the owner creates milestones, and issues
+  are created by the owner or by Claude under the rules above.
   When planning, suggest issues with a title (commit style), a 1–2 sentence goal,
   2–5 "Done when" checkboxes, and optional notes. PR descriptions end with `Closes #N`.
 - No issue numbers in commit messages. PRs link issues with `Closes #N` and are squash-merged.
